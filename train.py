@@ -141,6 +141,8 @@ log["mae_by_stream_baseline"] = (Xte.assign(ae=(yte - baseline.predict(Xte)).abs
 print("MAE by stream:", log["mae_by_stream"])
 log["z_range"] = [float(y.min()), float(y.max())]
 log["z_quantiles"] = np.percentile(y, np.arange(0, 101)).round(4).tolist()
+_c, _e = np.histogram(y, bins=40)
+log["z_hist"] = {"edges": _e.round(4).tolist(), "counts": _c.tolist()}
 log["subject_rank"] = {k: v[0] for k, v in SUBJECT_RANK.items()}
 
 # ---------- 5. Save ----------
